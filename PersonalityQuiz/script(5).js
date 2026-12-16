@@ -17,27 +17,6 @@ const PokemonTypings = {
     Poison: 'Poison',
     Dragon: 'Dragon'
 }
-
-const quizBackgroundVideo = document.getElementById("quiz-background");
-const playBackgroundVideoButton = document.getElementById("play-background-video");
-
-function playQuizBackgroundVideo() {
-    quizBackgroundVideo.muted = true;
-    quizBackgroundVideo.play().catch(error => {
-        console.warn("Background video autoplay was blocked:", error);
-        playBackgroundVideoButton.hidden = false;
-    });
-}
-
-quizBackgroundVideo.addEventListener("playing", () => {
-    playBackgroundVideoButton.hidden = true;
-});
-quizBackgroundVideo.addEventListener("error", () => {
-    console.error("Background video failed to load:", quizBackgroundVideo.error);
-});
-playBackgroundVideoButton.addEventListener("click", playQuizBackgroundVideo);
-playQuizBackgroundVideo();
-
  // Maybe just some fancy colors for their heading, I don't know if this needs to be in the JS though //
 const PokemonTypeColors = {
     Normal_Fairy: '#A8A77A',
